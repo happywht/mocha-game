@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摩卡传说 - Mocha Legends</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 主菜单 -->
+        <div id="main-menu" class="screen active">
+            <div class="title-container">
+                <h1 class="game-title">🃏 摩卡传说</h1>
+                <p class="subtitle">Mocha Legends</p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="game.startGame()">⚔️ 开始冒险</button>
+                <button class="btn btn-secondary" onclick="game.showDeck()">🃏 我的卡组</button>
+                <button class="btn btn-secondary" onclick="game.showCollection()">📦 卡牌图鉴</button>
+                <button class="btn btn-secondary" onclick="game.showShop()">🏪 商店</button>
+            </div>
+            <div class="player-info">
+                <span>💰 金币: <span id="gold-display">100</span></span>
+                <span>🏆 关卡: <span id="level-display">1</span></span>
+            </div>
+        </div>
+
+        <!-- 战斗界面 -->
+        <div id="battle-screen" class="screen">
+            <div class="battle-header">
+                <div class="enemy-info">
+                    <div class="enemy-avatar">👹</div>
+                    <div class="enemy-details">
+                        <div class="enemy-name" id="enemy-name">哥布林</div>
+                        <div class="health-bar">
+                            <div class="health-fill enemy-health" id="enemy-health-bar"></div>
+                        </div>
+                        <span class="health-text" id="enemy-hp">50/50</span>
+                    </div>
+                </div>
+                <div class="battle-info">
+                    <div class="level-badge">第 <span id="current-level">1</span> 关</div>
+                    <div class="turn-indicator">回合 <span id="turn-count">1</span></div>
+                </div>
+                <div class="player-info-battle">
+                    <div class="player-avatar">🧙</div>
+                    <div class="player-details">
+                        <div class="health-bar">
+                            <div class="health-fill player-health" id="player-health-bar"></div>
+                        </div>
+                        <span class="health-text" id="player-hp">100/100</span>
+                        <div class="energy-bar">
+                            <div class="energy-fill" id="player-energy-bar"></div>
+                        </div>
+                        <span class="energy-text" id="player-energy">3/3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="battle-log" id="battle-log">
+                <p>战斗开始！</p>
+            </div>
+
+            <div class="hand-container">
+                <div class="hand-label">我的手牌 (点击使用)</div>
+                <div class="hand" id="hand"></div>
+            </div>
+
+            <div class="battle-actions">
+                <button class="btn btn-action" onclick="game.endTurn()">结束回合</button>
+                <button class="btn btn-secondary" onclick="game.flee()">🏃 撤退</button>
+            </div>
+        </div>
+
+        <!-- 关卡选择 -->
+        <div id="level-select" class="screen">
+            <h2>🗺️ 选择关卡</h2>
+            <div class="level-grid" id="level-grid"></div>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">返回</button>
+        </div>
+
+        <!-- 卡组界面 -->
+        <div id="deck-screen" class="screen">
+            <h2>🃏 我的卡组</h2>
+            <p class="deck-hint">点击卡牌可添加/移除 (最多选10张)</p>
+            <div class="deck-stats">
+                当前卡组: <span id="deck-count">0</span>/10 张
+            </div>
+            <div class="card-grid" id="deck-grid"></div>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">返回</button>
+        </div>
+
+        <!-- 卡牌图鉴 -->
+        <div id="collection-screen" class="screen">
+            <h2>📦 卡牌图鉴</h2>
+            <div class="collection-stats">
+                收集进度: <span id="collection-count">0</span>/<span id="collection-total">0</span>
+            </div>
+            <div class="card-grid" id="collection-grid"></div>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">返回</button>
+        </div>
+
+        <!-- 商店 -->
+        <div id="shop-screen" class="screen">
+            <h2>🏪 神秘商店</h2>
+            <div class="shop-gold">💰 金币: <span id="shop-gold">100</span></div>
+            <div class="shop-items" id="shop-items"></div>
+            <button class="btn btn-secondary" onclick="game.showMainMenu()">返回</button>
+        </div>
+
+        <!-- 战斗结算 -->
+        <div id="result-screen" class="screen">
+            <div class="result-container">
+                <h2 id="result-title">胜利！</h2>
+                <div class="result-rewards" id="result-rewards"></div>
+                <div class="result-stats" id="result-stats"></div>
+                <div class="new-card-unlock" id="new-card-unlock"></div>
+                <button class="btn btn-primary" onclick="game.continueGame()">继续</button>
+                <button class="btn btn-secondary" onclick="game.showMainMenu()">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="cards.js"></script>
+    <script src="enemies.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
